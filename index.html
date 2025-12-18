@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>植物的祕密生活 — 教學平台</title>
+  <link rel="stylesheet" href="home-style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="header-content">
+      <h1>🌱 植物的祕密生活</h1>
+      <p class="subtitle">一個互動式教學平台，探索植物的奧祕</p>
+    </div>
+  </header>
+
+  <nav class="navbar">
+    <button class="nav-btn" data-goto="home">主頁</button>
+    <button class="nav-btn" data-goto="course">課程內容</button>
+    <button class="nav-btn" data-goto="games">互動遊戲</button>
+    <button class="nav-btn" data-goto="blueprint">課程藍圖</button>
+    <button class="nav-btn" data-goto="quiz">知識測驗</button>
+    <button class="nav-btn" data-goto="progress">我的進度</button>
+  </nav>
+
+  <main class="container">
+    <!-- 主頁面板 -->
+    <section id="home" class="panel active">
+      <div class="hero">
+        <h2>歡迎來到植物世界</h2>
+        <p>本平台包含三個主要部分，讓你全面認識植物的奧祕：</p>
+        
+        <div class="cards-grid">
+          <div class="feature-card">
+            <div class="card-icon">📚</div>
+            <h3>課程內容</h3>
+            <p>觀看講義、教學影片、互動內容與練習題</p>
+            <button class="btn btn-primary" data-goto="course">進入課程</button>
+          </div>
+
+          <div class="feature-card">
+            <div class="card-icon">🎮</div>
+            <h3>互動遊戲</h3>
+            <p>拖曳配對、拼圖、分類排序等趣味學習遊戲</p>
+            <button class="btn btn-primary" data-goto="games">開始遊戲</button>
+          </div>
+
+          <div class="feature-card">
+            <div class="card-icon">❓</div>
+            <h3>知識測驗</h3>
+            <p>透過互動式測驗檢驗你對植物知識的理解程度</p>
+            <button class="btn btn-primary" data-goto="quiz">開始作答</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 互動遊戲面板 -->
+    <section id="games" class="panel">
+      <h2>🎮 互動遊戲 — 寓教於樂</h2>
+      <p>透過遊戲方式加深對植物知識的理解</p>
+
+      <div class="games-container">
+        <div class="games-menu">
+          <h3>選擇遊戲</h3>
+          <button class="game-btn active" data-game="matching">🔗 拖曳配對</button>
+          <button class="game-btn" data-game="sorting">📂 植物分類</button>
+          <button class="game-btn" data-game="sequencing">📈 成長排序</button>
+          <button class="game-btn" data-game="puzzle">🧩 植物拼圖</button>
+        </div>
+
+        <!-- 拖曳配對遊戲 -->
+        <div id="game-matching" class="game-board active">
+          <h3>拖曳配對 — 連接植物構造與功能</h3>
+          <div class="matching-game">
+            <div class="matching-left">
+              <div class="match-item draggable" draggable="true" data-id="root">🌍 根</div>
+              <div class="match-item draggable" draggable="true" data-id="stem">📍 莖</div>
+              <div class="match-item draggable" draggable="true" data-id="leaf">🍃 葉</div>
+              <div class="match-item draggable" draggable="true" data-id="flower">🌸 花</div>
+            </div>
+            <div class="matching-lines">
+              <svg id="match-svg" width="100%" height="300"></svg>
+            </div>
+            <div class="matching-right">
+              <div class="match-target" data-target="root">吸收水分與養分</div>
+              <div class="match-target" data-target="stem">支撐植物、傳輸養分</div>
+              <div class="match-target" data-target="leaf">進行光合作用</div>
+              <div class="match-target" data-target="flower">繁殖、製造種子</div>
+            </div>
+          </div>
+          <div class="game-controls">
+            <button class="btn btn-primary game-submit">檢查答案</button>
+            <button class="btn btn-secondary game-reset">重新開始</button>
+          </div>
+          <div id="matching-feedback" class="feedback"></div>
+        </div>
+
+        <!-- 植物分類遊戲 -->
+        <div id="game-sorting" class="game-board">
+          <h3>植物分類 — 將植物分類到正確的類別</h3>
+          <div class="sorting-game">
+            <div class="sorting-bins">
+              <div class="sort-bin" data-category="herb">
+                <h4>🌿 草本植物</h4>
+                <div class="bin-items" id="bin-herb"></div>
+              </div>
+              <div class="sort-bin" data-category="woody">
+                <h4>🌳 木本植物</h4>
+                <div class="bin-items" id="bin-woody"></div>
+              </div>
+              <div class="sort-bin" data-category="aquatic">
+                <h4>💧 水生植物</h4>
+                <div class="bin-items" id="bin-aquatic"></div>
+              </div>
+            </div>
+            <div class="sorting-items">
+              <div class="sort-item draggable" draggable="true" data-type="herb">番茄</div>
+              <div class="sort-item draggable" draggable="true" data-type="woody">蘋果樹</div>
+              <div class="sort-item draggable" draggable="true" data-type="herb">小麥</div>
+              <div class="sort-item draggable" draggable="true" data-type="aquatic">荷花</div>
+              <div class="sort-item draggable" draggable="true" data-type="woody">松樹</div>
+              <div class="sort-item draggable" draggable="true" data-type="herb">菠菜</div>
+            </div>
+          </div>
+          <div class="game-controls">
+            <button class="btn btn-primary game-submit">檢查答案</button>
+            <button class="btn btn-secondary game-reset">重新開始</button>
+          </div>
+          <div id="sorting-feedback" class="feedback"></div>
+        </div>
+
+        <!-- 成長排序遊戲 -->
+        <div id="game-sequencing" class="game-board">
+          <h3>成長排序 — 將植物生長階段按順序排列</h3>
+          <div class="sequencing-game">
+            <div class="sequence-steps" id="sequence-steps">
+              <!-- 由 JS 填入 -->
+            </div>
+            <div class="sequence-items">
+              <div class="sequence-item draggable" draggable="true" data-order="1">🌰 種子</div>
+              <div class="sequence-item draggable" draggable="true" data-order="2">🌱 發芽</div>
+              <div class="sequence-item draggable" draggable="true" data-order="3">🌿 幼苗生長</div>
+              <div class="sequence-item draggable" draggable="true" data-order="4">🌳 成熟生長</div>
+              <div class="sequence-item draggable" draggable="true" data-order="5">🌸 開花結果</div>
+            </div>
+          </div>
+          <div class="game-controls">
+            <button class="btn btn-primary game-submit">檢查答案</button>
+            <button class="btn btn-secondary game-reset">重新開始</button>
+          </div>
+          <div id="sequencing-feedback" class="feedback"></div>
+        </div>
+
+        <!-- 植物拼圖 -->
+        <div id="game-puzzle" class="game-board">
+          <h3>🧩 植物拼圖 — 拖曳碎片拼組完整的植物圖</h3>
+          <div class="puzzle-game">
+            <div class="puzzle-section-left">
+              <div class="puzzle-preview">
+                <h4>📸 完整圖片預覽</h4>
+                <div class="puzzle-image-container">
+                  <div class="puzzle-image">🌱</div>
+                </div>
+              </div>
+              <div class="puzzle-instructions">
+                <h4>📋 說明</h4>
+                <ul>
+                  <li><strong>左側預覽：</strong>完整的植物9宮格圖片</li>
+                  <li><strong>右側碎片：</strong>混亂順序的碎片</li>
+                  <li><strong>任務：</strong>拖曳碎片至拼圖板</li>
+                  <li><strong>對齊：</strong>每個碎片必須放在對應的位置</li>
+                  <li><strong>綠色：</strong>表示位置正確</li>
+                  <li><strong>紅色：</strong>表示位置錯誤</li>
+                </ul>
+              </div>
+            </div>
+            <div class="puzzle-section-right">
+              <h4>🎯 拼圖板 (點擊或拖曳)</h4>
+              <div class="puzzle-board-container">
+                <div class="puzzle-board" id="puzzle-board"></div>
+              </div>
+              <h4>🧬 拼圖碎片 (拖曳至拼圖板)</h4>
+              <div class="puzzle-pieces" id="puzzle-pieces"></div>
+            </div>
+          </div>
+          <div class="game-controls">
+            <button class="btn btn-primary game-submit">完成拼圖</button>
+            <button class="btn btn-secondary game-reset">重新開始</button>
+          </div>
+          <div id="puzzle-feedback" class="feedback"></div>
+        </div>
+      </div>
+
+      <div class="panel-actions">
+        <button class="btn btn-back" data-goto="home">返回主頁</button>
+      </div>
+    </section>
+
+    <!-- 課程內容面板 -->
+    <section id="course" class="panel">
+      <h2>植物的祕密生活 — 課程內容</h2>
+      <p>完整的課程教材、講義、影片與練習</p>
+      
+      <div class="course-structure">
+        <div class="unit-selector">
+          <h3>選擇學習單元</h3>
+          <div class="unit-tabs">
+            <button class="unit-tab active" data-unit="1">🌱 單元 1：認識植物</button>
+            <button class="unit-tab" data-unit="2">☀️ 單元 2：光合作用</button>
+            <button class="unit-tab" data-unit="3">📔 單元 3：觀察日記</button>
+            <button class="unit-tab" data-unit="4">💬 單元 4：分享反思</button>
+          </div>
+        </div>
+
+        <div class="unit-content">
+          <div class="learning-objectives">
+            <h3>📚 學習目標</h3>
+            <ul id="unit-objectives"></ul>
+          </div>
+
+          <div class="content-section">
+            <h3>📖 講義與講解</h3>
+            <div id="unit-lecture" class="lecture-box">
+              <p>選擇單元以查看詳細講義內容...</p>
+            </div>
+          </div>
+
+          <div class="content-section">
+            <h3>🎬 教學影片</h3>
+            <div id="unit-videos" class="videos-grid">
+              <p>選擇單元以查看相關影片...</p>
+            </div>
+          </div>
+
+          <div class="content-section">
+            <h3>✏️ 練習題</h3>
+            <div id="unit-exercises" class="exercises-list">
+              <p>選擇單元以進行練習...</p>
+            </div>
+            <div id="exercise-controls" style="display: none; margin-top: 16px;">
+              <button id="check-answers" class="btn btn-primary">檢查答案</button>
+              <div id="exercise-feedback" style="margin-top: 12px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-actions">
+        <button class="btn btn-back" data-goto="home">返回主頁</button>
+      </div>
+    </section>
+
+    <!-- 課程藍圖面板 -->
+    <section id="blueprint" class="panel">
+      <h2>課程藍圖與教學設計</h2>
+      <p>這裡展示三個主要階段的教學規劃：</p>
+      
+      <div class="blueprint-container">
+        <iframe src="prototype/index.html" title="課程藍圖" class="blueprint-iframe"></iframe>
+      </div>
+
+      <div class="panel-actions">
+        <button class="btn btn-back" data-goto="home">返回主頁</button>
+      </div>
+    </section>
+
+    <!-- 測驗面板 -->
+    <section id="quiz" class="panel">
+      <h2>植物知識測驗</h2>
+      <p>點擊下方進入互動式測驗卷（全螢幕推薦；按 F 進入/退出全螢幕）</p>
+      
+      <div id="p5-container" class="quiz-container"></div>
+
+      <div class="panel-actions">
+        <button class="btn btn-back" data-goto="home">返回主頁</button>
+      </div>
+    </section>
+
+    <!-- 進度面板 -->
+    <section id="progress" class="panel">
+      <h2>📊 我的學習進度</h2>
+      <p>查看你的學習成果與進度統計</p>
+
+      <div class="progress-dashboard">
+        <div class="progress-card">
+          <h3>整體完成度</h3>
+          <div class="progress-bar">
+            <div id="overall-progress" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <p id="overall-text">0%</p>
+        </div>
+
+        <div class="progress-card">
+          <h3>測驗成績</h3>
+          <div id="quiz-stats">
+            <p>尚未開始測驗</p>
+          </div>
+        </div>
+
+        <div class="progress-card">
+          <h3>課程單元進度</h3>
+          <div id="unit-progress">
+            <div class="unit-progress-item">
+              <span>🌱 單元 1：認識植物</span>
+              <div class="mini-progress-bar">
+                <div class="mini-progress-fill" style="width: 0%"></div>
+              </div>
+              <span class="progress-percent">0%</span>
+            </div>
+            <div class="unit-progress-item">
+              <span>☀️ 單元 2：光合作用</span>
+              <div class="mini-progress-bar">
+                <div class="mini-progress-fill" style="width: 0%"></div>
+              </div>
+              <span class="progress-percent">0%</span>
+            </div>
+            <div class="unit-progress-item">
+              <span>📔 單元 3：觀察日記</span>
+              <div class="mini-progress-bar">
+                <div class="mini-progress-fill" style="width: 0%"></div>
+              </div>
+              <span class="progress-percent">0%</span>
+            </div>
+            <div class="unit-progress-item">
+              <span>💬 單元 4：分享反思</span>
+              <div class="mini-progress-bar">
+                <div class="mini-progress-fill" style="width: 0%"></div>
+              </div>
+              <span class="progress-percent">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-card full-width">
+          <h3>🎯 學習目標達成情況</h3>
+          <div id="goals-checklist">
+            <label class="goal-item">
+              <input type="checkbox" disabled>
+              <span>能描述植物基本構造與生長需求</span>
+            </label>
+            <label class="goal-item">
+              <input type="checkbox" disabled>
+              <span>了解光合作用的要素與流程</span>
+            </label>
+            <label class="goal-item">
+              <input type="checkbox" disabled>
+              <span>能進行簡單觀察並紀錄植物變化</span>
+            </label>
+            <label class="goal-item">
+              <input type="checkbox" disabled>
+              <span>能以圖文或口語說明觀察結果</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-actions">
+        <button class="btn btn-back" data-goto="home">返回主頁</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 植物的祕密生活 — 教學平台原型</p>
+    <p class="hint">💡 提示：在測驗中按 F 或雙擊以進入全螢幕；按數字 1/2/3 或 A/B/C 快速選擇；按 Enter 確認。</p>
+  </footer>
+
+  <script src="scorm_api_wrapper.js"></script>
+  <script src="home-script.js"></script>
+</body>
+</html>

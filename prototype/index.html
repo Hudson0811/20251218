@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>植物的祕密生活 — 教學平台原型</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-top">
+      <h1>植物的祕密生活 — 教學平台原型</h1>
+      <nav class="main-nav">
+        <button id="nav-home" class="nav-btn">主頁</button>
+        <button id="nav-stage1" class="nav-btn">階段1：課程藍圖</button>
+        <button id="nav-stage2" class="nav-btn">階段2：學習活動</button>
+        <button id="nav-stage3" class="nav-btn">階段3：評量機制</button>
+      </nav>
+    </div>
+    <p class="subtitle">基礎介面：課程藍圖、學習活動、評量機制（三大階段）</p>
+  </header>
+
+  <main class="layout">
+    <!-- 主頁（Hero） -->
+    <section id="home" class="panel hero">
+      <h2>歡迎 — 植物的祕密生活</h2>
+      <p>這個教學平台原型示範三個主要階段：設定課程藍圖 → 設計學習活動 → 建立評量機制。按下任一階段開始。</p>
+      <div class="hero-actions">
+        <button id="start-stage1" class="primary-btn">開始階段1：課程藍圖</button>
+        <button id="start-stage2" class="primary-btn">開始階段2：學習活動</button>
+        <button id="start-stage3" class="primary-btn">開始階段3：評量機制</button>
+      </div>
+    </section>
+
+    <div id="stages">
+    <section id="part1" class="panel">
+      <h2>Part 1：課程藍圖設定區</h2>
+      <div class="blueprint">
+        <div class="meta">
+          <h3>課程資訊</h3>
+          <p><strong>課程主題：</strong>植物的祕密生活</p>
+          <p><strong>目標學員：</strong>小學中高年級 / 初中生</p>
+        </div>
+
+        <div class="goals">
+          <h3>學習目標</h3>
+          <ul id="learning-goals">
+            <!-- 由 JS 填入範例目標 -->
+          </ul>
+        </div>
+
+        <div class="units">
+          <h3>單元架構</h3>
+          <div id="unit-cards" class="cards">
+            <!-- 由 JS 填入單元卡 -->
+          </div>
+        </div>
+        <div class="panel-actions">
+          <button class="back-btn">返回主頁</button>
+          <button class="next-btn">下一階段</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="part2" class="panel">
+      <h2>Part 2：學習活動區</h2>
+      <div class="activities">
+        <h3>活動清單（卡片式）</h3>
+        <div id="activity-cards" class="cards">
+          <!-- 由 JS 填入活動卡 -->
+        </div>
+
+        <h3>活動對齊矩陣</h3>
+        <div class="matrix-wrap">
+          <table id="alignment-matrix" class="matrix">
+            <!-- 由 JS 填入矩陣表格 -->
+          </table>
+        </div>
+        <div class="panel-actions">
+          <button class="back-btn">返回主頁</button>
+          <button class="next-btn">下一階段</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="part3" class="panel">
+      <h2>Part 3：評量機制區</h2>
+      <div class="assessment">
+        <h3>評分比例</h3>
+        <ul id="grade-weights">
+          <!-- 由 JS 填入評分比例 -->
+        </ul>
+
+        <h3>Rubric 範例</h3>
+        <table id="rubric-table" class="rubric">
+          <thead>
+            <tr><th>評量面向</th><th>優（4）</th><th>中（3）</th><th>普（2）</th><th>需加強（1）</th></tr>
+          </thead>
+          <tbody>
+            <!-- 由 JS 填入 Rubric -->
+          </tbody>
+        </table>
+        <div class="panel-actions">
+          <button class="back-btn">返回主頁</button>
+          <button class="next-btn">完成</button>
+        </div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>原型示範 — 可在此基礎上加入互動性與儲存功能。</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
